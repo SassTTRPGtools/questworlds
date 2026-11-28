@@ -54,3 +54,32 @@
 .srd-glossary dd:last-child{border-bottom:0}
 
 .srd-license-logo { display:block; max-width:100%; height:auto; margin:.65rem 0 1rem; }
+
+.srd-back-to-top {
+  position:fixed;
+  right:max(1rem, env(safe-area-inset-right));
+  bottom:max(1rem, env(safe-area-inset-bottom));
+  z-index:20;
+  display:flex;
+  align-items:center;
+  gap:.35rem;
+  min-height:44px;
+  padding:.55rem .8rem;
+  border:1px solid #174d6d;
+  border-radius:999px;
+  background:#174d6d;
+  color:#fff;
+  box-shadow:0 4px 14px #152a3f33;
+  cursor:pointer;
+  font-weight:700;
+}
+.srd-back-to-top:hover { background:#234d64; }
+.srd-back-to-top:focus-visible { outline:3px solid #f2c66d; outline-offset:3px; }
+.srd-back-to-top[hidden] { display:none; }
+@media(max-width:480px) {
+  .srd-back-to-top span:last-child { display:none; }
+  .srd-back-to-top { width:44px; justify-content:center; padding:.55rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+}

@@ -4,6 +4,20 @@ const directory = document.getElementById('srd-directory');
 const content = document.getElementById('srd-sections');
 const status = document.getElementById('srd-status');
 const query = document.getElementById('srd-query');
+const backToTop = document.getElementById('srd-back-to-top');
+
+function updateBackToTop() {
+  backToTop.hidden = window.scrollY < 300;
+}
+
+backToTop.addEventListener('click', () => {
+  window.scrollTo({
+    top: 0,
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+  });
+});
+window.addEventListener('scroll', updateBackToTop, {passive:true});
+updateBackToTop();
 
 function make(tag, value) {
   const node = document.createElement(tag);
