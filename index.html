@@ -7,19 +7,17 @@
 
 <form id="character" autocomplete="off">
 <div class="sheet-stack">
-<div class="identity"><h2>角色資料</h2><label class="campaign"><span>戰役</span><input name="campaign"></label><label><span>角色姓名</span><input name="name"></label><label><span>玩家姓名</span><input name="player"></label><div class="sheet-field block"><div class="sheet-help-label"><label for="field-concept">角色概念</label><span data-sheet-help="concept"></span></div><textarea id="field-concept" name="concept" rows="2"></textarea></div><div class="sheet-field block"><div class="sheet-help-label"><label for="field-hook">敘事鉤子</label><span data-sheet-help="hook"></span></div><textarea id="field-hook" name="hook" rows="3"></textarea></div>
+<div class="identity"><h2>角色資料</h2><label class="campaign"><span>戰役</span><input name="campaign"></label><label><span>角色姓名</span><input name="name"></label><label><span>玩家姓名</span><input name="player"></label><div class="sheet-field block"><div class="sheet-help-label"><label for="field-concept">角色概念</label><span data-sheet-help="concept"></span></div><textarea id="field-concept" name="concept" rows="2"></textarea></div><div class="sheet-field block"><div class="sheet-help-label"><label for="field-hook">敘事鉤子</label><span data-sheet-help="hook"></span></div><textarea id="field-hook" name="hook" rows="3"></textarea></div></div>
 <div class="character-details"><h2>角色記錄</h2>
 <div class="totals"><div class="sheet-field"><div class="sheet-help-label"><label for="field-slots">未使用的能力欄位</label><span data-sheet-help="slots"></span></div><input id="field-slots" name="slots" type="number" min="0"></div><div class="sheet-field"><div class="sheet-help-label"><label for="field-reputation">聲望</label><span data-sheet-help="reputation"></span></div><input id="field-reputation" name="reputation"></div><div class="sheet-field"><div class="sheet-help-label"><label for="field-xp">經驗點</label><span data-sheet-help="xp"></span></div><input id="field-xp" name="xp" type="number" min="0"></div></div></div>
 </div>
-</div>
 <div class="sheet-stack">
-<section class="abilities"><div class="panel-header"><h2 id="abilities-title">關鍵詞與能力</h2><div class="ability-actions edit-only"><button type="button" id="add-keyword">新增關鍵詞</button><button type="button" id="add-ability">新增獨立詞</button></div></div>
-<div class="sheet-help-topics"><span>關鍵詞 <span data-sheet-help="keyword"></span></span><span>衍生詞 <span data-sheet-help="breakout"></span></span><span>獨立詞 <span data-sheet-help="ability"></span></span><span>評值與精通 <span data-sheet-help="rating"></span></span></div>
+<section class="abilities"><div class="panel-header"><h2 id="abilities-title">關鍵詞與能力</h2><div class="ability-actions edit-only"><button type="button" id="add-keyword">新增關鍵詞</button><button type="button" id="add-ability">新增獨立詞</button><button type="button" id="add-flaw">新增缺陷</button></div></div>
+<div class="sheet-help-topics"><span>關鍵詞 <span data-sheet-help="keyword"></span></span><span>衍生詞 <span data-sheet-help="breakout"></span></span><span>獨立詞 <span data-sheet-help="ability"></span></span><span>評值與精通 <span data-sheet-help="rating"></span></span><span>缺陷 <span data-sheet-help="flaws"></span></span></div>
 <p id="rating-help" class="visually-hidden">評值可填 30、50 或 10M、10M2。衍生詞只填加值。</p>
-<div class="ability-headings edit-only" aria-hidden="true"><span>名稱</span><span>評值</span><span>目標值</span><span></span></div>
+<div class="ability-headings" aria-hidden="true"><span>名稱</span><span>評值</span><span>最終 TN</span><span></span></div>
 <div id="ability-list" class="sheet-list" role="region" aria-labelledby="abilities-title" tabindex="0"></div>
 <div id="legacy" hidden><label class="block">舊版能力（保留原文字）<textarea name="abilitiesLeft" rows="3" aria-label="舊版能力左欄"></textarea></label><label class="block visually-hidden" for="legacy-right">舊版能力右欄</label><textarea id="legacy-right" name="abilitiesRight" rows="3"></textarea></div>
-<div class="sheet-field block flaws"><div class="sheet-help-label"><label for="field-flaws">缺陷</label><span data-sheet-help="flaws"></span></div><textarea id="field-flaws" name="flaws" rows="5"></textarea></div>
 </section>
 <div class="condition"><section class="effect-section" aria-labelledby="effect-title"><div class="sheet-help-label"><h2 id="effect-title">增益與後果</h2><span data-sheet-help="effects"></span></div><p id="effect-total" class="status" aria-live="polite">目前修正值 +0</p><div id="effect-list" class="sheet-list" role="region" aria-labelledby="effect-title" tabindex="0"></div><button type="button" id="add-effect" class="edit-only">新增項目</button><label class="block" id="legacy-effects" hidden>舊版備註<textarea name="effects" rows="3"></textarea></label></section></div>
 </div>

@@ -60,12 +60,6 @@
 .panel-header .ability-actions { margin: 0; }
 .panel-header .ability-actions { margin-inline-start: auto; }
 
-#character .flaws {
-  border-top: 1px solid var(--line);
-  padding-top: .75rem;
-  margin-top: .8rem;
-}
-
 .sheet-page button,
 .sheet-page .sheet-actions .sheet-mode {
   background: #233331;
@@ -165,4 +159,109 @@
 .sheet-page button:not(.sheet-actions button):not(:disabled):hover {
   background-color: #314b45;
   color: #f0fff8;
+}
+
+/* Keep the ability hierarchy aligned with the same columns in both modes. */
+#character .abilities {
+  --ability-columns: minmax(0, 1fr) 4.25rem 5rem 1.85rem;
+}
+
+#character.readonly .abilities {
+  --ability-columns: minmax(0, 1fr) 4.25rem 5rem;
+}
+
+.abilities :is(.ability-headings, .ability-row) {
+  grid-template-columns: var(--ability-columns);
+  gap: 0;
+  align-items: stretch;
+  position: relative;
+  min-height: 2rem;
+}
+
+.abilities .ability-headings {
+  margin: 0;
+  padding: 0;
+  background: #080e0f;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: .85rem;
+}
+
+.abilities .ability-headings span,
+.abilities :is(.rating-cell, .rating-preview) {
+  padding: .28rem .35rem;
+  text-align: left;
+}
+
+.abilities .ability-headings span + span { border-inline-start: 1px solid var(--line); }
+.abilities .ability-headings span:empty { border: 0; }
+#ability-list { padding: 0; max-height: min(27rem, 55dvh); }
+
+.sheet-page .abilities .ability-group {
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+  font-size: .9rem;
+}
+
+.abilities .ability-group.keyword { background: #334941; }
+.abilities .ability-group.keyword:nth-child(even) { background: #141d1e; }
+.abilities .ability-group.ability { background: #1f384a; }
+.abilities .ability-group.flaw { background: #472a2c; color: #ffb0a5; }
+.abilities .ability-group.flaw .rating-preview { color: inherit; }
+
+.abilities .ability-row.breakout {
+  margin: 0;
+  background: linear-gradient(to right, var(--surface) 0 1.35rem, #2b373a 1.35rem);
+}
+
+#character .abilities :is(.ability-name, .rating-input) {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+  padding: .25rem .35rem;
+}
+
+#character .abilities .ability-name { padding-inline-start: .55rem; }
+#character .abilities .keyword > .ability-row .ability-name { padding-inline-start: 1.45rem; }
+#character .abilities .breakout .ability-name { padding-inline-start: 1.7rem; }
+#character .abilities .rating-input[aria-invalid=true] { background: #622f31; }
+#character .abilities :is(input, button):focus-visible { outline-offset: -2px; }
+
+.abilities .ability-copy {
+  grid-column: auto;
+  justify-content: flex-start;
+  height: 100%;
+  padding: .25rem .55rem;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+}
+
+.abilities .keyword > .ability-row .ability-copy { padding-inline-start: 1.45rem; }
+.abilities .breakout .ability-copy { padding-inline-start: 1.7rem; }
+.abilities .ability-copy:disabled { opacity: 1; cursor: default; }
+
+.sheet-page .abilities :is(.keyword-toggle, .remove-ability, .add-breakout) {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+}
+
+.abilities .keyword-toggle {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1.4rem;
+  padding: 0;
+}
+
+.abilities .remove-ability { padding: 0; font-size: 1rem; }
+#character .abilities .add-breakout { margin: 0 0 0 1.35rem; padding: .2rem .35rem; }
+
+@media (max-width: 500px) {
+  #character .abilities { padding: .65rem; }
+  #character .abilities { --ability-columns: minmax(0, 1fr) 3.15rem 3.85rem 1.55rem; }
+  #character.readonly .abilities { --ability-columns: minmax(0, 1fr) 3.15rem 3.85rem; }
 }

@@ -4,6 +4,7 @@ const form = byId('character');
 const fields = [...form.querySelectorAll('[name]')];
 const key = 'questworlds-tw-character-v1';
 let abilities = [];
+const collapsedKeywords = new WeakSet();
 let modifiers = [];
 let modifierTotal = 0;
 let readonly = false;
@@ -21,7 +22,7 @@ function emptyAbility(kind) {
 
 function readAbilities(entries) {
   if (!Array.isArray(entries)) return [];
-  return entries.filter(entry => entry && ['keyword','ability'].includes(entry.kind)).map(entry => ({
+  return entries.filter(entry => entry && ['keyword','ability','flaw'].includes(entry.kind)).map(entry => ({
     kind: entry.kind,
     name: textValue(entry.name),
     rating: textValue(entry.rating),
@@ -103,25 +104,29 @@ function focusListEntry(list, input) {
 
 function addAbilityRow(container, entry, parent) {
   const row = element('div', parent ? 'ability-row breakout' : 'ability-row');
-  const nameLabel = parent ? '衍生詞' : entry.kind === 'keyword' ? '關鍵詞' : '獨立詞';
-  const target = () => adjustedTarget(abilityTarget(entry, parent), modifierTotal);
+  const flaw = entry.kind === 'flaw';
+  const nameLabel = parent ? '衍生詞' : {keyword:'關鍵詞', ability:'獨立詞', flaw:'缺陷'}[entry.kind];
+  const target = () => flaw ? abilityTarget(entry, null) : adjustedTarget(abilityTarget(entry, parent), modifierTotal);
   if (readonly) {
     const title = entry.name.trim();
     const rating = target();
     const copy = control('', () => copyAbility(rating + '#' + title), 'ability-copy');
     copy.disabled = !title || !rating;
     if (!copy.disabled) copy.setAttribute('aria-label', '複製 ' + rating + '#' + title);
-    copy.append(element('span','', title || nameLabel), element('strong','',rating));
-    row.append(copy);
+    copy.textContent = title || nameLabel;
+    const rawRating = parent ? entry.bonus : entry.rating;
+    row.append(copy, element('span', 'rating-cell', flaw ? '' : rawRating), element('strong', 'rating-preview', rating));
   } else {
     const property = parent ? 'bonus' : 'rating';
     const preview = element('output', 'rating-preview', target());
     addEditor(row, nameLabel, entry.name, value => { entry.name = value; }, 'ability-name');
-    const rating = addEditor(row, parent ? '+加值' : '評值', entry[property], value => {
+    if (flaw) row.append(element('span'));
+    const rating = addEditor(row, flaw ? '缺陷最終 TN' : parent ? '+加值' : '評值', entry[property], value => {
       entry[property] = value;
       refresh();
-      if (!parent) container.querySelectorAll('.breakout').forEach(child => child.dispatchEvent(new Event('ratingchange')));
+      if (!parent && !flaw) container.querySelectorAll('.breakout').forEach(child => child.dispatchEvent(new Event('ratingchange')));
     }, 'rating-input');
+    if (flaw) rating.placeholder = 'TN';
     function refresh() {
       const valid = !rating.value.trim() || (parent ? parseBonus(rating.value) !== null : parseRating(rating.value) !== null);
       rating.setAttribute('aria-invalid', String(!valid));
@@ -135,7 +140,7 @@ function addAbilityRow(container, entry, parent) {
       save();
     });
     row.addEventListener('ratingchange', refresh);
-    const remove = control('移除', async () => {
+    const remove = control('×', async () => {
       if ((entry.name.trim() || entry[property].trim() || entry.children?.length) &&
           !(await askConfirmation('移除這項' + nameLabel + '？'))) return;
       const list = parent ? parent.children : abilities;
@@ -144,7 +149,8 @@ function addAbilityRow(container, entry, parent) {
       save();
     }, 'remove-ability');
     remove.setAttribute('aria-label', '移除' + nameLabel);
-    row.append(preview, remove);
+    if (!flaw) row.append(preview);
+    row.append(remove);
     rating.setAttribute('aria-describedby', 'rating-help');
     const value = entry[property].trim();
     rating.setAttribute('aria-invalid', String(!!value && (parent ? parseBonus(value) : parseRating(value)) === null));
@@ -153,34 +159,57 @@ function addAbilityRow(container, entry, parent) {
   return row;
 }
 
-function renderAbilities() {
+function renderAbilities(focusEntry) {
   abilityList.replaceChildren();
-  for (const entry of abilities) {
+  const ordered = [...abilities.filter(entry => entry.kind !== 'flaw'), ...abilities.filter(entry => entry.kind === 'flaw')];
+  for (const entry of ordered) {
     const group = element('div', 'ability-group ' + entry.kind);
-    addAbilityRow(group, entry, null);
-    for (const child of entry.children) addAbilityRow(group, child, entry);
-    if (!readonly && entry.kind === 'keyword') {
-      const addChild = control('新增衍生詞', () => {
-        const child = {name:'',bonus:''};
-        entry.children.push(child);
-        const row = addAbilityRow(group, child, entry);
-        group.insertBefore(row, addChild);
-        focusListEntry(abilityList, row.querySelector('input'));
-        save();
-      }, 'add-breakout');
-      group.append(addChild);
-    }
     abilityList.append(group);
+    const row = addAbilityRow(group, entry, null);
+    if (entry.kind === 'keyword') {
+      const children = element('div', 'breakout-list');
+      group.append(children);
+      for (const child of entry.children) addAbilityRow(children, child, entry);
+      if (!readonly) {
+        children.append(control('＋ 衍生詞', () => {
+          const child = {name:'', bonus:''};
+          entry.children.push(child);
+          renderAbilities(child);
+          save();
+        }, 'add-breakout'));
+      }
+      if (children.childElementCount) {
+        const toggle = control('', () => {
+          if (collapsedKeywords.has(entry)) collapsedKeywords.delete(entry);
+          else collapsedKeywords.add(entry);
+          updateDisclosure();
+        }, 'keyword-toggle');
+        function updateDisclosure() {
+          const expanded = !collapsedKeywords.has(entry);
+          children.hidden = !expanded;
+          toggle.textContent = expanded ? '▾' : '▸';
+          toggle.setAttribute('aria-expanded', String(expanded));
+          toggle.setAttribute('aria-label', expanded ? '收合衍生詞' : '展開衍生詞');
+        }
+        row.prepend(toggle);
+        updateDisclosure();
+      }
+    }
+    if (entry === focusEntry) focusListEntry(abilityList, row.querySelector('.ability-name'));
+    const childIndex = entry.children.indexOf(focusEntry);
+    if (childIndex !== -1) {
+      focusListEntry(abilityList, group.querySelectorAll('.breakout .ability-name')[childIndex]);
+    }
   }
   if (readonly && !abilities.length) {
-    abilityList.append(element('p','status','尚無可複製的能力。'));
+    abilityList.append(element('p','status','尚無能力或缺陷。'));
   }
 }
 
 function addAbility(kind) {
-  abilities.push(emptyAbility(kind));
-  renderAbilities();
-  focusListEntry(abilityList, abilityList.lastElementChild.querySelector('input'));
+  const entry = emptyAbility(kind);
+  abilities.push(entry);
+  renderAbilities(entry);
   save();
 }
 
@@ -283,6 +312,7 @@ function applyMode() {
 mode.onclick = () => { readonly = !readonly; applyMode(); };
 byId('add-keyword').onclick = () => addAbility('keyword');
 byId('add-ability').onclick = () => addAbility('ability');
+byId('add-flaw').onclick = () => addAbility('flaw');
 
 function snapshot() {
   return Object.fromEntries([...fields.map(field => [field.name, field.value]), ['abilities', abilities], ['modifiers', modifiers]]);
@@ -297,11 +327,15 @@ function save() {
   }
 }
 function restore(data) {
-  if (!data || typeof data !== 'object' || !(Array.isArray(data.abilities) || fields.some(field => Object.hasOwn(data, field.name)))) {
+  if (!data || typeof data !== 'object' || !(typeof data.flaws === 'string' || Array.isArray(data.abilities) || fields.some(field => Object.hasOwn(data, field.name)))) {
     throw new Error('Invalid character');
   }
   for (const field of fields) field.value = typeof data[field.name] === 'string' ? data[field.name] : '';
   abilities = readAbilities(data.abilities);
+  const legacyFlaws = textValue(data.flaws).split(/\r\n|\n|\r/);
+  for (const name of legacyFlaws.filter(line => line.trim())) {
+    abilities.push({...emptyAbility('flaw'), name});
+  }
   modifiers = readModifiers(data.modifiers);
   byId('legacy-effects').hidden = !form.elements.effects.value;
   renderModifiers();
