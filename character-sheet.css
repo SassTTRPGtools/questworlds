@@ -1,0 +1,168 @@
+.sheet-page {
+  color-scheme: dark;
+  --ink: #e3eae8;
+  --muted: #a9b9b6;
+  --line: #36484a;
+  --accent: #87d8bc;
+  --surface: #1a2528;
+  --bg: #10181a;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.sheet-page .mast {
+  background: #151f21;
+  border-bottom: 1px solid #42655e;
+}
+
+.sheet-page .brand-en { color: var(--muted); }
+.sheet-page .mast nav a:is(:hover, [aria-current]) { background: #253937; }
+.sheet-page .workspace { max-width: 1440px; }
+.sheet-page :focus-visible { outline-color: var(--accent); }
+
+#character {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.sheet-stack {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+#character :is(.identity, .character-details, .abilities, .condition) {
+  min-width: 0;
+  padding: 1rem;
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+}
+
+#character h2 { color: var(--accent); }
+#character .campaign { margin-bottom: .65rem; }
+#character .identity > label span { color: var(--ink); }
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  margin-bottom: .6rem;
+}
+
+#character .panel-header h2,
+.panel-header .ability-actions { margin: 0; }
+.panel-header .ability-actions { margin-inline-start: auto; }
+
+#character .flaws {
+  border-top: 1px solid var(--line);
+  padding-top: .75rem;
+  margin-top: .8rem;
+}
+
+.sheet-page button,
+.sheet-page .sheet-actions .sheet-mode {
+  background: #233331;
+  color: var(--ink);
+  border-color: #526d67;
+}
+
+.sheet-page .sheet-mode,
+.sheet-page .ability-actions button { color: var(--accent); }
+
+.sheet-page button:not(:disabled):not(.sheet-mode):hover,
+.sheet-page button[aria-expanded="true"] {
+  background: #314b45;
+  color: #f0fff8;
+}
+
+.sheet-page button:disabled { opacity: .65; }
+
+#character input:not([type=file], .visually-hidden),
+#character textarea,
+#character :is(input[readonly], textarea[readonly]):not(.visually-hidden),
+.sheet-page #character-text {
+  background: #131e20;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+#character :is(input, textarea)::placeholder { color: var(--muted); }
+
+#character .rating-input[aria-invalid=true] {
+  background: #352122;
+  border-color: #e99089;
+}
+
+.sheet-page .ability-group,
+.sheet-page .effect-row:not(.active) { background: #152022; }
+.sheet-page .ability-group.keyword { border-inline-start-color: #61b59d; }
+
+.sheet-page .effect-row.active {
+  background: #233c44;
+  border-color: #67949f;
+}
+
+.sheet-page .effect-row.active.benefit {
+  background: #203a2d;
+  border-color: #6bab83;
+}
+
+.sheet-page .effect-row.active.consequence {
+  background: #3d272b;
+  border-color: #cb827f;
+}
+
+.sheet-page .effect-row.active.benefit .effect-value { color: #a1dfb5; }
+.sheet-page .effect-row.active.consequence .effect-value,
+.sheet-page :is(.form-error, #transfer-error) { color: #f3a8a3; }
+
+.rules-disclosure {
+  margin-bottom: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+}
+
+.rules-disclosure summary {
+  padding: .65rem 1rem;
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.rules-disclosure summary:hover { background: #233331; }
+#rules .reference { border-top: 1px solid var(--line); }
+#rules #chapters { background: #152022; }
+#rules #chapters a:is(:hover, [aria-current]) {
+  background: #28443d;
+  color: #b8edda;
+}
+
+.sheet-page #rule-page,
+.sheet-page .rule-tip,
+.sheet-page dialog {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+.sheet-page #rule-tip-body .rule-tip-usage,
+.sheet-page .rule-tip th { background: #253937; }
+.sheet-page .notice.toastify { background: #28443d; }
+.sheet-page .notice.error.toastify { background: #763c3d; }
+
+@media (max-width: 760px) {
+  #character { grid-template-columns: minmax(0, 1fr); }
+}
+
+.sheet-page .sheet-actions .sheet-mode:hover:not(:disabled),
+.sheet-page button:not(.sheet-actions button):not(:disabled):hover {
+  background-color: #314b45;
+  color: #f0fff8;
+}

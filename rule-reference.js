@@ -202,9 +202,12 @@ function makeTipButton(spec, usage, inline = false) {
   return button;
 }
 
+const rulesDisclosure = document.getElementById('rules');
+
 function renderReference() {
   closeTip();
-  const sourcePage = Number(location.hash.match(/^#rules-(\d+)$/)?.[1]) || 3;
+  const chapterHash = location.hash.match(/^#rules-(\d+)$/);
+  const sourcePage = Number(chapterHash?.[1]) || 3;
   const index = Math.min(ruleGroups.length - 1, Math.max(0, sourcePage - 3));
   for (const [position, link] of [...referenceNav.children].entries()) {
     if (position === index) link.setAttribute('aria-current', 'page');
@@ -220,7 +223,6 @@ function renderReference() {
     list.append(item);
   }
   reference.replaceChildren(node('h2', title), list);
-  document.getElementById('rules').scrollTop = 0;
 }
 
 for (const [index, [title]] of ruleGroups.entries()) {
@@ -256,8 +258,16 @@ window.addEventListener('resize', placeTip);
 window.addEventListener('scroll', event => {
   if (!tip.contains(event.target)) placeTip();
 }, true);
-window.addEventListener('hashchange', renderReference);
-renderReference();
+function syncReferenceLocation() {
+  if (/^#rules(?:-\d+)?$/.test(location.hash)) rulesDisclosure.open = true;
+  renderReference();
+}
+
+rulesDisclosure.addEventListener('toggle', () => {
+  if (!rulesDisclosure.open && rulesDisclosure.contains(trigger)) closeTip();
+});
+window.addEventListener('hashchange', syncReferenceLocation);
+syncReferenceLocation();
 fetch('srd-data.json').then(response => {
   if (!response.ok) throw new Error('SRD unavailable');
   return response.json();
