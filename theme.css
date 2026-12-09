@@ -1,0 +1,90 @@
+:root {
+  color-scheme: dark;
+  --ink: #e3eae8;
+  --muted: #a9b9b6;
+  --line: #36484a;
+  --accent: #87d8bc;
+  --surface: #1a2528;
+  --bg: #10181a;
+  --recessed: #131e20;
+  --highlight: #253937;
+  --highlight-ink: #d4eee4;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.mast {
+  background: #151f21;
+  border-bottom: 1px solid #42655e;
+}
+
+.brand-en { color: var(--muted); }
+.mast nav a:is(:hover, :focus-visible, [aria-current]) {
+  background: var(--highlight);
+  color: var(--highlight-ink);
+}
+
+:focus-visible { outline-color: var(--accent); }
+
+.paper,
+.srd-section,
+.srd-section:first-child {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+.srd-sidebar input,
+.srd-table,
+.srd-subsection { background: var(--recessed); }
+.srd-subsection { border-color: var(--line); border-inline-start-color: #526d67; }
+
+article h3,
+.srd-subsection h3,
+.srd-glossary dt,
+.srd-section ol > li::marker { color: var(--accent); }
+
+.srd-table th,
+th,
+.flow li { background: var(--highlight); }
+.flow li { border-inline-start-color: #526d67; }
+
+.srd-back-to-top,
+.about-intro img {
+  background: var(--recessed);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+#srd-directory a:is(:hover, :focus-visible, [aria-current]),
+.srd-back-to-top:is(:hover, :focus-visible) {
+  background: var(--highlight);
+  color: var(--highlight-ink);
+}
+
+#rules .reference,
+#rules #chapters,
+.sheet-page #rules #rule-page { background: var(--surface); }
+
+#rules summary {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+#rules #chapters a,
+.sheet-page #rules .rule-term {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+#rules summary:is(:hover, :focus-visible),
+#rules #chapters a:is(:hover, :focus-visible, [aria-current]),
+.sheet-page #rules .rule-term:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  background: var(--highlight);
+  color: var(--highlight-ink);
+}
+
+.sheet-page #rules .rule-term:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  border-color: #526d67;
+}

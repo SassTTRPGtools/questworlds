@@ -1,25 +1,6 @@
-.sheet-page {
-  color-scheme: dark;
-  --ink: #e3eae8;
-  --muted: #a9b9b6;
-  --line: #36484a;
-  --accent: #87d8bc;
-  --surface: #1a2528;
-  --bg: #10181a;
-  min-height: 100vh;
-  background: var(--bg);
-  color: var(--ink);
-}
+.sheet-page { min-height: 100vh; }
 
-.sheet-page .mast {
-  background: #151f21;
-  border-bottom: 1px solid #42655e;
-}
-
-.sheet-page .brand-en { color: var(--muted); }
-.sheet-page .mast nav a:is(:hover, [aria-current]) { background: #253937; }
 .sheet-page .workspace { max-width: 1440px; }
-.sheet-page :focus-visible { outline-color: var(--accent); }
 
 #character {
   display: grid;
@@ -127,17 +108,10 @@
 .rules-disclosure summary {
   padding: .65rem 1rem;
   cursor: pointer;
-  color: var(--accent);
   font-weight: 650;
 }
 
-.rules-disclosure summary:hover { background: #233331; }
 #rules .reference { border-top: 1px solid var(--line); }
-#rules #chapters { background: #152022; }
-#rules #chapters a:is(:hover, [aria-current]) {
-  background: #28443d;
-  color: #b8edda;
-}
 
 .sheet-page #rule-page,
 .sheet-page .rule-tip,
